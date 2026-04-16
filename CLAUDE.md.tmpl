@@ -1,0 +1,110 @@
+# {{PROJECT_NAME}}
+
+## Overview
+Brief description of this project.
+
+## Tech Stack
+- **Language/runtime:** [e.g., TypeScript + Node 20]
+- **Framework:** [e.g., Next.js 15]
+- **Database:** [e.g., PostgreSQL via Prisma]
+
+## Quick Start
+```bash
+# Install
+npm install
+
+# Develop
+npm run dev
+```
+
+## Commands
+```bash
+npm run dev      # Start development server
+npm run build    # Build for production
+npm run test     # Run tests
+npm run lint     # Run linter
+```
+
+---
+
+## Session Notes Management
+
+Session logs provide context continuity across Claude Code conversations.
+
+### File structure
+```
+notes/
+├── SESSION_LOG.md -> note-YYYY-MM-DD.md   # Symlink (always current)
+└── note-YYYY-MM-DD.md                      # Dated session files
+```
+
+### Setup (one-time)
+```bash
+mkdir -p notes
+touch notes/note-$(date +%Y-%m-%d).md
+ln -s note-$(date +%Y-%m-%d).md notes/SESSION_LOG.md
+```
+
+### On every new session
+1. Read context: `notes/SESSION_LOG.md`
+2. **New day?** Roll the symlink forward:
+   ```bash
+   touch notes/note-$(date +%Y-%m-%d).md
+   rm notes/SESSION_LOG.md
+   ln -s note-$(date +%Y-%m-%d).md notes/SESSION_LOG.md
+   ```
+3. **Same day?** Continue updating `notes/SESSION_LOG.md`.
+
+### Session log template
+
+```markdown
+# Project Session Log
+## Last Updated: YYYY-MM-DD
+
+---
+
+## Current Task
+[What you're working on]
+
+---
+
+## Completed
+- [x] Task 1
+- [x] Task 2
+
+---
+
+## Pending
+- [ ] Task 3
+- [ ] Task 4
+
+---
+
+## Files Modified (This Session)
+| File | Changes |
+|------|---------|
+| path/to/file | Description of changes |
+
+---
+
+## Key Decisions
+1. **Decision:** Rationale
+
+---
+
+## Resume Instructions
+[Context and next steps for continuing work]
+
+---
+
+*Update at the end of each session to maintain continuity.*
+```
+
+---
+
+## Usage Tips
+
+1. **Starting a session:** Claude reads `CLAUDE.md`, then `notes/SESSION_LOG.md`.
+2. **During work:** Update the session log with completed tasks and decisions.
+3. **Ending a session:** Leave clear resume instructions for next time.
+4. **New day:** Do the `rm`+`ln -s` dance to roll the symlink forward.
