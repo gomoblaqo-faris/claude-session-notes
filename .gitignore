@@ -2,3 +2,10 @@
 *.swp
 .idea/
 .vscode/
+
+# Session notes are local-only by design.
+# They hold client names, staff names, production details, and half-formed
+# reasoning — the things you would never put in a repo. That is the whole point
+# of the pattern. Ignore the folder before you write the first note, while it is
+# still empty and the decision costs nothing.
+notes/
